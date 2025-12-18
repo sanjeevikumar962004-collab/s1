@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Tech-Business</title>
+
+    <!-- Google Font Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+/* ---------------- General Styles ---------------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+    background-color: #000;
+    background-image: radial-gradient(ellipse at center, #111 0%, #000 70%);
+    background-attachment: fixed;
+}
+
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+
+/* ---------------- Header ---------------- */
+.main-header {
+    position: fixed;
+    width: 100%;
+    top: 0; left: 0;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.4s;
+    z-index: 1000;
+}
+.main-header.scrolled {
+    padding: 15px 40px;
+    background-color: rgba(10,10,10,0.9);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.logo img { height: 40px; transition: 0.4s; }
+
+/* ---------------- Form Wrapper ---------------- */
+.form-page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding-top: 120px;
+}
+
+/* ---------------- Form Container ---------------- */
+.form-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    background-color: rgba(30,30,30,0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    text-align: center;
+}
+.form-container h2 { font-size: 28px; margin-bottom: 30px; }
+
+/* ---------------- Form Styling ---------------- */
+.input-group { margin-bottom: 25px; text-align: left; }
+.input-group label { font-size: 13px; color: #ccc; display: block; margin-bottom: 6px; }
+
+/* Eye Icon styles */
+.password-wrapper {
+    position: relative;
+}
+.password-wrapper i {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+    color: #bbb;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    color: #fff;
+    background-color: rgba(0,0,0,0.3);
+    border: 1px solid #555;
+    border-radius: 5px;
+}
+
+/* Submit button */
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background-color: #007bff;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.submit-button:hover { background-color: #0056b3; }
+
+/* Bottom Link */
+.bottom-link { margin-top: 25px; color: #aaa; }
+.bottom-link a:hover { color: #007bff; text-decoration: underline; }
+
+/* Success Message */
+#signupStatus {
+    margin-top: 20px;
+    color: #00ff95;
+    font-size: 16px;
+    font-weight: 700;
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<header class="main-header">
+    <a href="index.html" class="logo">
+        <img src="./stackly.png" alt="Tech-Business Logo">
+    </a>
+    <div class="header-icons">
+        <a href="login.html" class="header-login-link">Login</a>
+    </div>
+</header>
+
+<main class="form-page-wrapper">
+    <div class="form-container">
+        <h2>Sign Up</h2>
+
+        <form id="signupForm" class="styled-form">
+
+            <div class="input-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" required>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" required>
+                    <i class="fas fa-eye" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="confirm-password">Confirm Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="confirm-password" required>
+                    <i class="fas fa-eye" id="toggleConfirmPassword"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">Create Account</button>
+
+        </form>
+
+        <p id="signupStatus"></p>
+
+        <div class="bottom-link">
+            Already have an account? <a href="./login.html">Log In</a>
+        </div>
+    </div>
+</main>
+<script>
+    // ✅ Password & Confirm Password toggle:
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm-password");
+    const togglePassword = document.getElementById("togglePassword");
+    const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
+    
+    togglePassword.addEventListener("click", () => {
+        password.type = password.type === "password" ? "text" : "password";
+        togglePassword.classList.toggle("fa-eye-slash");
+    });
+    
+    toggleConfirmPassword.addEventListener("click", () => {
+        confirmPassword.type = confirmPassword.type === "password" ? "text" : "password";
+        toggleConfirmPassword.classList.toggle("fa-eye-slash");
+    });
+    
+    // ✅ Signup Redirect (UPDATED)
+    const signupForm = document.getElementById("signupForm");
+    const statusMsg = document.getElementById("signupStatus");
+    
+    signupForm.addEventListener("submit", (e) => {
+        e.preventDefault(); // Stop the form from reloading the page
+    
+        // Check if passwords do NOT match
+        if (password.value !== confirmPassword.value) {
+            statusMsg.style.display = "block";
+            statusMsg.style.color = "red";
+            statusMsg.textContent = "❌ Passwords do not match";
+            return; // STOP execution if they don't match
+        }
+    
+        // --- If passwords DO match: ---
+        
+        // NO success message
+        // NO delay
+    
+        // ✅ Immediately redirect to 404 Page
+        window.location.href = "404.html";
+    });
+</script>
+
+</body>
+</html>
